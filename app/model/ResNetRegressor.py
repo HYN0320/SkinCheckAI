@@ -39,4 +39,7 @@ class ResNetRegressor(nn.Module):
         # ResNet forward 그대로 사용
         x = self.backbone(x)
         # 출력은 회귀값 → sigmoid 대신 그대로 사용 (정규화된 라벨과 매칭)
+        print("[DBG][MODEL] output shape:", x.shape)
+        print("[DBG][MODEL] output min/max:", x.min().item(), x.max().item())
+        print("[DBG][MODEL] output sample:", x[0, :5].detach().cpu().tolist())
         return x

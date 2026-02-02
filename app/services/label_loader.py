@@ -14,6 +14,6 @@ def load_label_columns_from_json(json_path: str) -> List[str]:
   keys = [k for k in sample.keys() if k != "image"]
 
   # ⚠️ 순서 고정 (중요)
-  keys.sort()
+#   keys.sort()
 
   return keys
