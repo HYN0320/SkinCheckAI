@@ -8,7 +8,6 @@ from app.services.key_normalizer import normalize_key
 LABEL_JSON_PATH = "app/services/predictions6.json"
 LABEL_COLUMNS = load_label_columns_from_json(LABEL_JSON_PATH)
 
-
 # =========================
 # Utils
 # =========================
@@ -27,7 +26,7 @@ def _as_int_0_100(v: float | None) -> int | None:
     return int(round(_clip(float(v), 0, 100)))
 
 def _skin_type_code(moisture: int | None, pore: int | None,
-                    th_moisture: int = 45, th_pore: int = 60) -> str:
+                    th_moisture: int = 55, th_pore: int = 50) -> str:
     """
     기준(추천):
     - pore >= th_pore : 지성 경향
@@ -188,7 +187,7 @@ def compute_region_scores(metrics: dict) -> list[dict]:
             "pigment": None,
         }
     })
-
+ 
     # right cheek
     regions.append({
         "region": "rightCheek",
